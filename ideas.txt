@@ -1,0 +1,158 @@
+CHORD LEARNER: FEATURE IDEAS
+============================
+
+Rough effort tags: [S] small, an evening or less; [M] medium, a weekend; [L] large.
+
+
+NEW WAYS TO SHOW A CHORD (more learning styles)
+-----------------------------------------------
+- [M] Stave / staff notation as a fourth format (treble, bass, or grand staff).
+- [M] Ear format: hear the chord, then pick the name, notes or keys. Start with quality
+      only (major / minor / dim / aug), then move on to exact chords with a reference pitch.
+- [S] Roman numeral as a format: "IV in G major" matches "C".
+- [M] Guitar chord diagrams (fretboard boxes) as a format. Ukulele too.
+- [S] Interval formula as a format: "R  M3  P5" or "1 3 5", "1 b3 5 b7".
+- [S] Scale-degree view: highlight which degrees of the key are used.
+- [M] Circle of fifths view, with the chord's root and its key highlighted.
+- [S] Colour-coded note names (each pitch class gets a consistent colour; Chromesthesia style).
+- [M] Solfège option (Do Re Mi) and German note names (H for B) in settings.
+
+
+NEW QUESTION TYPES
+------------------
+- [M] Build it: click the keys on the big keyboard to play the chord yourself (no options).
+- [M] Spell it: type or pick the note names in order (C, E, G) one at a time.
+- [S] Odd one out: 4 chords shown, which one is not in the key?
+- [S] Which quality? Show keys, then pick major / minor / dim / aug / sus.
+- [M] Fill the gap in a progression: C - ? - Am - F, which chord is missing?
+- [S] Which inversion? Show keys, then pick root / 1st / 2nd.
+- [M] Name the key: show three chords and pick which key they all belong to.
+- [M] Transpose it: "This is IV in C. What is IV in E?"
+- [S] True / false rapid fire: "C E G is C minor?" Swipe or press Y / N.
+- [M] Spot the mistake: a keyboard with one wrong note highlighted. Click the wrong key.
+- [L] Progression dictation: listen to a 4-chord progression, then arrange the chord cards in order.
+
+
+MIDI / REAL INSTRUMENT
+----------------------
+- [M] Web MIDI input: play the chord on a real keyboard to answer (any inversion or octave,
+      or require exact voicing in hard mode).
+- [S] Show the notes you are currently holding on the on-screen keyboard (live MIDI view).
+- [M] Free-play mode: play anything and the app names the chord you are holding.
+- [M] Microphone chord detection (pitch detection) for acoustic piano or guitar. Harder, but fun.
+
+
+LEARNING MODE IMPROVEMENTS
+--------------------------
+- [S] "Play progression" button: hear the whole group in order as a progression.
+- [S] Option to loop one chord until you press next.
+- [S] Option to arpeggiate (play notes one at a time) when each format appears.
+- [S] Show the hand fingering (1-3-5 / 5-3-1) on the keyboard.
+- [M] Voice leading view: show how each chord moves to the next with the smallest hand movement
+      (best inversions), with lines connecting notes that move.
+- [S] Hide the auto-advance timer and use "tap to reveal" flashcards instead.
+- [S] Learning mode remembers your position per group.
+- [S] Speak the chord name aloud (Web Speech API) for hands-free studying.
+
+
+SPACED REPETITION / SMARTER PRACTICE
+------------------------------------
+- [M] Proper spaced repetition (SM-2 or FSRS) per chord, with "due today" counts.
+- [S] Mastery decay: mastered groups slowly drop back if not practised for N weeks.
+- [S] Track response time and count slow-but-correct answers as "shaky".
+- [S] Weakest chords drill: a session built from your 10 worst chords across all groups.
+- [S] Weak format drill: e.g. only keys -> name questions if that is your worst pairing.
+- [M] Placement test: a quick mixed quiz that auto-marks easy groups as mastered.
+- [S] Unlock system: Intermediate unlocks when N Beginner groups are mastered (optional setting).
+- [S] Confusion tracking: "You often mistake Dm for F". Show your top confusions and
+      drill those pairs.
+- [M] Adaptive distractors: harder options (near misses) as your accuracy goes up.
+- [S] Review mode: replay every question you got wrong today.
+
+
+GAME / MOTIVATION
+-----------------
+- [S] Daily goal (e.g. 50 answers) with a progress ring.
+- [S] XP and levels; bonus XP for streaks of correct answers within a session.
+- [S] Achievements / badges: first mastery, 7-day streak, all sevenths mastered, 100% session...
+- [M] Timed challenge: as many correct as possible in 60 seconds, with a personal-best table.
+- [M] Survival mode: 3 lives, it gets faster as you go.
+- [S] Combo counter and satisfying sound effects for streaks.
+- [M] Calendar heatmap of practice days (GitHub style).
+- [S] Confetti when a group becomes mastered.
+
+
+STATS & PROGRESS
+----------------
+- [M] Stats page: accuracy over time chart, per group and per format.
+- [S] Average response time per chord and per format pairing.
+- [S] Per-key stats in transposed mode (are flat keys harder for you?).
+- [S] Export progress to CSV / JSON; import to move to another PC.
+- [S] Backup button that copies progress.db with a date stamp.
+- [M] Multiple user profiles (family members sharing one PC).
+
+
+CONTENT / QUESTION BANK
+-----------------------
+- [S] More keys for the I-IV-V and diatonic groups (E, A, Bb, Eb, B, Ab, Db).
+- [S] Minor keys: natural, harmonic and melodic minor diatonic sets.
+- [S] More chord types: 6, m6, 9, add9, m9, maj9, 11, 13, 7sus4, 7b9, 7#9, m(maj7).
+- [S] Power chords (5) for guitarists.
+- [S] Slash chords that are not inversions (D/C, G/F).
+- [M] Famous progressions group: 12-bar blues, Pachelbel, Andalusian cadence, I-vi-ii-V,
+      "Axis" progression, Royal Road (IV-V-iii-vi), descending bass lines.
+- [S] Modes: chords of Dorian, Mixolydian, Lydian, Phrygian.
+- [S] Tritone substitutions and other jazz reharmonisation groups.
+- [M] Song-based groups: chords from well-known public-domain or user-entered songs.
+- [M] Custom group editor in the UI (type chord symbols, then save to the database),
+      no code editing needed.
+- [S] Import / export custom groups as JSON to share with friends.
+- [M] Cadences group: perfect, plagal, imperfect, interrupted (deceptive).
+
+
+AUDIO
+-----
+- [M] Better piano sound: sampled piano (e.g. Salamander samples) instead of an oscillator.
+- [S] Choose a sound: piano, organ, guitar strum, pad.
+- [S] Volume slider and mute.
+- [S] Play chord as block, arpeggio up, arpeggio down, or broken (bass then chord).
+- [S] Bass note in a lower octave for clearer inversions.
+- [M] Metronome / backing groove for progression practice.
+
+
+UI / UX
+-------
+- [S] Light / dark theme toggle (currently follows the system).
+- [S] Bigger / smaller keyboard setting; show 1, 2 or 3 octaves.
+- [S] Option to label keys with note names (beginner helper, off by default).
+- [S] Left-handed / mirrored layout? (mainly matters for the guitar view)
+- [M] Mobile-friendly touch layout; install as a PWA with an offline cache.
+- [S] Accessibility: screen-reader labels for keyboards ("C, E, G highlighted"),
+      high-contrast mode, colour-blind-friendly correct / wrong markers (icons, not only colour).
+- [S] Group search / filter box on the home page.
+- [S] "Continue where I left off" button for half-finished sessions.
+- [S] Confirmation before quitting mid-session.
+- [S] Settings page instead of the side panel as options grow.
+
+
+TECH / CODE
+-----------
+- [S] Unit tests for theory.js and quiz.js (node --test), run in GitHub Actions.
+- [S] Move the throwaway headless-browser checks into a proper e2e test (Playwright).
+- [S] Serve a version number and show it in the footer.
+- [M] Optional: package as a desktop app (PyInstaller exe, or a tray icon that starts the server).
+- [M] Optional: a fully static version using sql.js (SQLite in WebAssembly) + IndexedDB,
+      so it can be hosted on GitHub Pages with no Python.
+- [S] DB migrations table so schema changes don't break old progress.db files.
+- [S] Prune or vacuum old attempts, or keep summary rows, if the DB grows large.
+- [S] LAN mode flag (--host 0.0.0.0) to practise on a phone or tablet while the PC runs the server.
+
+
+BIG IDEAS
+---------
+- [L] Full "course" mode: guided lessons with explanations (what is a triad, why is vii
+      diminished), followed by the matching quiz group.
+- [L] Ear-training track running in parallel to the visual track, with its own mastery.
+- [L] Sight-reading track once stave notation exists.
+- [L] Teacher mode: assign groups to students and view their progress (would need a shared server).
+- [L] Two-player head-to-head on the same keyboard (split screen, first to answer).
