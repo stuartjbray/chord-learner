@@ -6,6 +6,7 @@ import {
 } from './quiz.js';
 import { chordName, chordNotes, chordVoicing, chordDescription, noteName } from './theory.js';
 import { pianoSVG, playChord, playNote } from './piano.js';
+import * as storage from './storage.js';
 
 const app = document.getElementById('app');
 const totalsEl = document.getElementById('totals');
@@ -20,33 +21,54 @@ const S = {
 const groupById = (id) => S.groups.find((g) => g.id === id);
 
 // ---------------------------------------------------------------------------
-// API
+// Progress and settings
 // ---------------------------------------------------------------------------
 
-async function request(path, body) {
-  const res = await fetch(path, body === undefined ? {} : {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-  return data;
-}
-
 async function loadProgress() {
-  S.progress = await request('/api/progress');
+  S.progress = await storage.getProgress();
   S.settings = S.progress.settings;
 }
 
 async function saveSettings(patch) {
   Object.assign(S.settings, patch);
   try {
-    const { settings } = await request('/api/settings', patch);
-    S.settings = settings;
+    await storage.saveSettings(patch);
   } catch (e) {
     toast(`Couldn't save settings: ${e.message}`);
   }
+}
+
+async function exportProgress() {
+  try {
+    const data = await storage.exportData();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `chord-learner-${data.exported.slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (e) {
+    toast(`Couldn't export: ${e.message}`);
+  }
+}
+
+function pickImportFile() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    try {
+      const { added, total } = await storage.importData(await file.text());
+      await goHome();
+      toast(added ? `Imported ${added} new answer${added === 1 ? '' : 's'}.`
+        : total ? 'Nothing new: those answers are already here.' : 'That file has no answers in it.');
+    } catch (e) {
+      toast(`Couldn't import: ${e.message}`);
+    }
+  });
+  input.click();
 }
 
 function toast(msg) {
@@ -214,9 +236,13 @@ function renderHome() {
     ${renderFormatStats()}
 
     <footer class="foot">
-      <span class="muted small">Progress is saved in progress.db next to server.py.
+      <span class="muted small">Progress is saved in this browser only. Export it to back it up or move it to another device.
       A group is mastered at ${pct(MASTERY_ACC)} over your last ${MASTERY_MIN} answers.</span>
-      <button class="btn link danger" data-action="reset-all">Reset all progress</button>
+      <span>
+        <button class="btn link" data-action="export">Export progress</button>
+        <button class="btn link" data-action="import">Import progress</button>
+        <button class="btn link danger" data-action="reset-all">Reset all progress</button>
+      </span>
     </footer>`;
   renderTotals();
 }
@@ -343,7 +369,7 @@ function answer(idx) {
     s.queue.splice(pos, 0, q.item);
   }
 
-  request('/api/attempt', {
+  storage.saveAttempt({
     groupId: s.group.id,
     chordId: q.item.id,
     transposed: s.transposed,
@@ -362,7 +388,7 @@ function answer(idx) {
 async function finishSession() {
   const s = S.session;
   try {
-    await request('/api/session', {
+    await storage.saveSession({
       groupId: s.group.id, transposed: s.transposed,
       score: s.score, total: s.answered, started: s.started,
     });
@@ -632,13 +658,15 @@ document.addEventListener('click', async (e) => {
     case 'next': S.session.i++; return nextQuestion();
     case 'play': return playChord(chordVoicing(S.view === 'learn' ? S.learn.chord : S.session.q.chord));
     case 'play-picked': return playChord(chordVoicing(S.session.q.options[S.session.choice]));
+    case 'export': return exportProgress();
+    case 'import': return pickImportFile();
     case 'reset-all':
       if (!confirm('Delete ALL progress? This cannot be undone.')) return;
-      await request('/api/reset', {});
+      await storage.resetProgress();
       return goHome();
     case 'reset-group':
       if (!confirm('Delete all progress for this group?')) return;
-      await request('/api/reset', { groupId: el.dataset.group });
+      await storage.resetProgress(el.dataset.group);
       return goHome();
     default:
   }
@@ -706,8 +734,8 @@ document.addEventListener('keydown', (e) => {
     await loadProgress();
     renderHome();
   } catch (e) {
-    app.innerHTML = `<div class="panel warn"><h2>Can't reach the progress server</h2>
-      <p>Start it with <code>python server.py</code> and open the address it prints.</p>
+    app.innerHTML = `<div class="panel warn"><h2>Can't open your saved progress</h2>
+      <p>Chord Learner needs browser storage. Check that it isn't blocked for this site, then reload.</p>
       <p class="muted small">${e.message}</p></div>`;
   }
 })();
